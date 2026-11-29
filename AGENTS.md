@@ -456,6 +456,16 @@ git worktrees sharing a single `.git` directory. Some refs and state are
 - Act only on your own branch, PR, workflow runs and Actions caches. Other
   workspaces' are someone else's work in progress.
 
+## Measuring T3 Code
+
+- **Launch the threads you measure from outside T3, not from your own thread.** A thread one
+  agent launches shows its first message with `senderThreadId` set, and the Claude in it reads
+  that message as another agent's request rather than Miley's. In Socket's SCKT-1061 two of
+  three probe threads launched that way refused to start long-running or delegated work, and
+  the one that mattered ran only after Miley replied "go ahead" in it. Launch through T3's MCP
+  endpoint with a credential Miley approves once (the harness attached to Socket's SCKT-1057),
+  the way an MCP client of Ampere's would, or ask Miley to post the first message.
+
 ## Safety Boundaries
 
 - **Never** overwrite or edit a `local.properties` that already exists (it may hold real API
