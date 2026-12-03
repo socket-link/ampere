@@ -223,4 +223,4 @@ warning when your change confirms an existing concept, include the trailer
 
 Apache 2.0 — see [LICENSE.txt](LICENSE.txt) for more details.
 
-Copyright 2026 Miley Chandonnet, Stedfast Softworks LLC
+Copyright 2026 Stedfast Cognition, PBC
